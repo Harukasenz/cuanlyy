@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0878e8">
+  <meta name="description" content="Cuanly — pencatatan arus kas sederhana untuk UMKM.">
+  <title>Cuanly — Catatan Arus Kas UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Cuanly beranda">
+        <span class="brand-mark">c</span><span>cuanly<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Beranda</button>
+        <button class="nav-item" data-view="transactions"><span>⇄</span> Semua Transaksi</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Laporan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Bisnis lebih tertata</b><p>Catat setiap pemasukan dan pengeluaran agar arus kas selalu terpantau.</p></div>
+        <div class="profile"><div class="avatar">U</div><div><b>Usaha Saya</b><small>Workspace UMKM</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">c</span><b>cuanly<span class="brand-dot">.</span></b></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageTitle">Beranda</b></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">☾</button><button class="icon-button" id="exportTop" title="Ekspor PDF" aria-label="Ekspor PDF">⇩</button><div class="avatar top-avatar">U</div></div>
+      </header>
+
+      <section class="page active-page" id="homePage">
+        <div class="welcome-row">
+          <div><p class="eyebrow">RINGKASAN USAHA</p><h1>Selamat datang di Cuanly 👋</h1><p class="subheading">Pantau kesehatan arus kas bisnismu hari ini.</p></div>
+          <button class="primary-button desktop-add" id="addDesktop">＋ Catat Transaksi</button>
+        </div>
+
+        <section class="balance-card">
+          <div class="balance-glow"></div>
+          <div class="balance-top"><span>Saldo kas saat ini</span><span class="live-pill"><i></i> Terkini</span></div>
+          <div class="balance-amount" id="currentBalance">Rp0</div>
+          <div class="balance-foot"><span>Akumulasi seluruh transaksi</span><span class="balance-symbol">CUANLY&nbsp; • &nbsp;CASH FLOW</span></div>
+          <div class="card-orb orb-one"></div><div class="card-orb orb-two"></div>
+        </section>
+
+        <div class="section-heading"><div><h2>Ringkasan arus kas</h2><p>Pergerakan uang dalam periode ini</p></div>
+          <select id="periodSelect" class="period-select" aria-label="Pilih periode"><option value="month">Bulan ini</option><option value="all">Semua waktu</option></select>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card income-card"><div class="stat-head"><span class="stat-icon">↙</span><span class="stat-tag">KAS MASUK</span></div><div class="stat-value" id="incomeTotal">Rp0</div><div class="stat-bottom"><span class="stat-caption">Total pemasukan</span><b id="incomePercent">0%</b></div><div class="progress-track"><div class="progress-fill income-fill" id="incomeBar"></div></div></article>
+          <article class="stat-card expense-card"><div class="stat-head"><span class="stat-icon">↗</span><span class="stat-tag">KAS KELUAR</span></div><div class="stat-value" id="expenseTotal">Rp0</div><div class="stat-bottom"><span class="stat-caption">Total pengeluaran</span><b id="expensePercent">0%</b></div><div class="progress-track"><div class="progress-fill expense-fill" id="expenseBar"></div></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel flow-panel"><div class="panel-heading"><div><h2>Perbandingan kas</h2><p>Proporsi uang masuk dan keluar</p></div><span class="mini-period" id="chartPeriod">Bulan ini</span></div>
+            <div class="comparison"><div class="comparison-row"><span><i class="legend-dot green"></i> Kas masuk</span><b id="chartIncome">Rp0</b></div><div class="comparison-row"><span><i class="legend-dot red"></i> Kas keluar</span><b id="chartExpense">Rp0</b></div></div>
+            <div class="stacked-track"><div id="stackIncome"></div><div id="stackExpense"></div></div>
+            <div class="chart-foot"><span id="incomeShare">0% pemasukan</span><span id="expenseShare">0% pengeluaran</span></div>
+          </section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><h2>Catatan cepat</h2><p>Transaksi yang sering dicatat</p></div></div>
+            <div class="quick-actions"><button class="quick-action" data-type="income"><span class="quick-icon quick-green">＋</span><span><b>Kas masuk</b><small>Penjualan, modal, dll.</small></span><span class="quick-arrow">›</span></button><button class="quick-action" data-type="expense"><span class="quick-icon quick-red">－</span><span><b>Kas keluar</b><small>Belanja, operasional, dll.</small></span><span class="quick-arrow">›</span></button></div>
+          </section>
+        </div>
+
+        <section class="panel recent-panel"><div class="panel-heading"><div><h2>Transaksi terbaru</h2><p>Aktivitas kas bisnismu</p></div><button class="text-button" data-goto="transactions">Lihat semua <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th class="align-right">JUMLAH</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+          <div class="empty-state" id="recentEmpty"><div class="empty-icon">↗</div><b>Belum ada transaksi</b><p>Mulai catat pemasukan atau pengeluaran pertamamu.</p><button class="text-button" id="emptyAdd">＋ Tambah catatan</button></div>
+        </section>
+      </section>
+
+      <section class="page" id="transactionsPage">
+        <div class="page-intro"><div><p class="eyebrow">BUKU KAS</p><h1>Semua Transaksi</h1><p class="subheading">Kelola setiap uang yang masuk dan keluar dari usahamu.</p></div><button class="primary-button" id="addTransactionPage">＋ Catat Transaksi</button></div>
+        <section class="panel transaction-panel">
+          <div class="filter-row"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari transaksi atau kategori..."></div><select id="typeFilter"><option value="all">Semua jenis</option><option value="income">Kas masuk</option><option value="expense">Kas keluar</option></select><select id="categoryFilter"><option value="all">Semua kategori</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th>CATATAN</th><th class="align-right">JUMLAH</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div>
+          <div class="empty-state" id="allEmpty"><div class="empty-icon">▤</div><b>Transaksi tidak ditemukan</b><p>Coba ubah kata kunci atau tambahkan catatan baru.</p></div>
+        </section>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="page-intro"><div><p class="eyebrow">ANALISIS USAHA</p><h1>Laporan Arus Kas</h1><p class="subheading">Lihat ringkasan performa keuangan usahamu.</p></div><button class="outline-button" id="exportReport">⇩ Ekspor PDF</button></div>
+        <div class="report-summary"><article class="report-tile"><span>Total kas masuk</span><b class="green-text" id="reportIncome">Rp0</b></article><article class="report-tile"><span>Total kas keluar</span><b class="red-text" id="reportExpense">Rp0</b></article><article class="report-tile"><span>Selisih arus kas</span><b id="reportNet">Rp0</b></article></div>
+        <section class="panel report-panel"><div class="panel-heading"><div><h2>Rekap berdasarkan kategori</h2><p>Akumulasi seluruh transaksi</p></div></div><div id="categoryReport" class="category-report"></div><div class="empty-state" id="reportEmpty"><b>Belum ada data laporan</b><p>Laporan akan muncul setelah kamu mencatat transaksi.</p></div></section>
+        <p class="report-note">Catatan: laporan ini dihitung dari transaksi yang tersimpan di perangkat/browser ini.</p>
+      </section>
+    </main>
+  </div>
+
+  <button class="floating-add" id="floatingAdd" aria-label="Tambah transaksi">＋</button>
+  <nav class="mobile-nav"><button class="mobile-nav-item active" data-view="home"><span>⌂</span>Beranda</button><button class="mobile-nav-item" data-view="transactions"><span>⇄</span>Transaksi</button><button class="mobile-nav-item" data-view="reports"><span>▥</span>Laporan</button></nav>
+
+  <div class="modal-backdrop" id="transactionModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">BUKU KAS CUANLY</p><h2 id="modalTitle">Tambah catatan</h2></div><button class="close-button" id="closeModal" aria-label="Tutup">×</button></div>
+      <form id="transactionForm">
+        <input type="hidden" id="editId">
+        <label class="field-label">Jenis transaksi</label><div class="type-switch"><button type="button" class="type-option selected-income" data-modal-type="income">＋ Kas masuk</button><button type="button" class="type-option" data-modal-type="expense">－ Kas keluar</button></div>
+        <input type="hidden" id="transactionType" value="income">
+        <label class="field-label" for="amount">Jumlah (Rupiah)</label><div class="amount-input"><span>Rp</span><input id="amount" type="number" min="1" step="1" placeholder="0" required></div>
+        <div class="form-grid"><div><label class="field-label" for="category">Kategori</label><select id="category" required></select></div><div><label class="field-label" for="date">Tanggal</label><input id="date" type="date" required></div></div>
+        <label class="field-label" for="description">Nama transaksi</label><input id="description" type="text" maxlength="70" placeholder="Contoh: Penjualan hari ini" required>
+        <label class="field-label" for="note">Catatan (opsional)</label><textarea id="note" rows="2" maxlength="180" placeholder="Tambahkan detail transaksi..."></textarea>
+        <div class="modal-actions"><button type="button" class="cancel-button" id="cancelModal">Batal</button><button type="submit" class="primary-button submit-button" id="saveButton">Simpan Catatan</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
